@@ -5,6 +5,8 @@ Draws every badge PNG programmatically (no third-party artwork), writes
 badges.json pointing at the raw GitHub URLs, and a preview sheet.
 Fonts are downloaded on demand (Montserrat / Noto Sans SC, both OFL).
 """
+import base64
+import io
 import json
 import os
 import re
@@ -199,6 +201,11 @@ def main():
         re.compile(pattern)  # validate
         img = make_badge(label, group, tier)
         img.save(os.path.join(ASSETS, bid + ".png"))
+        # Embed a palette-quantised copy as a data URI so badges.json is
+        # self-contained (no separate image hosting needed).
+        buf = io.BytesIO()
+        img.quantize(colors=128, method=Image.FASTOCTREE).save(buf, "PNG", optimize=True)
+        data_uri = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
         images[bid] = img
         filters.append({
             "type": "filter",
@@ -209,7 +216,7 @@ def main():
             "borderColor": "#00000000",
             "textColor": "#00000000",
             "tagStyle": "filled and bordered",
-            "imageURL": f"{RAW_BASE}/assets/{bid}.png",
+            "imageURL": data_uri,
             "isEnabled": True,
             "groupId": group,
         })
