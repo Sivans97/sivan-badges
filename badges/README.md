@@ -3,14 +3,12 @@
 深色玻璃胶囊风格的资源卡片 Badge 包，Xperience / Nuvio 格式，共 38 个标记。
 深色胶囊在浅色、深色界面下都清晰；4K / REMUX / Dolby Vision / Dolby Atmos / IMAX Enhanced 用金色字标点缀，其余克制白字，左侧小圆点按分组着色（画质金、来源蓝、视频紫、音频青、版本红、语言绿）。
 
-![预览](preview.png)
-
 ## 使用
 
 在 App「资源卡片 Badge → 添加 Badge 包」里粘贴：
 
 ```
-https://raw.githubusercontent.com/Sivans97/loon-sub/main/badges/badges.json
+https://raw.githubusercontent.com/Sivans97/sivan-badges/main/badges/badges.json
 ```
 
 ## 标记清单
@@ -25,4 +23,4 @@ https://raw.githubusercontent.com/Sivans97/loon-sub/main/badges/badges.json
 ## 生成方式
 
 徽章图全部由 `badges/tools/generate_badges.py` 程序化绘制（PIL + Montserrat / Noto Sans SC，均为开源字体），
-不使用任何现成徽章包的图片。推送后 GitHub Actions 会重新生成 `badges/assets/*.png`、`badges/badges.json` 和 `badges/preview.png` 并提交回仓库。
+不使用任何现成徽章包的图片。徽章图以 data URI 内嵌在 `badges.json` 里（调色板量化 PNG），单文件即可用，不依赖外部图床。
