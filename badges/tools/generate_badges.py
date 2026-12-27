@@ -83,13 +83,13 @@ GROUPS = [
 ]
 GROUP_DOT = {g[0]: g[2] for g in GROUPS}
 
-H = 96            # final height px
+H = 80            # final height px
 SS = 3            # supersampling
-FONT_SIZE = 43
+FONT_SIZE = 36
 TRACKING = 3      # letter spacing px (at final scale)
-PAD_X = 34
-DOT_R = 7
-DOT_GAP = 16
+PAD_X = 28
+DOT_R = 6
+DOT_GAP = 13
 
 
 def ensure_fonts():
@@ -204,7 +204,7 @@ def main():
         # Embed a palette-quantised copy as a data URI so badges.json is
         # self-contained (no separate image hosting needed).
         buf = io.BytesIO()
-        img.quantize(colors=128, method=Image.FASTOCTREE).save(buf, "PNG", optimize=True)
+        img.quantize(colors=32, method=Image.FASTOCTREE).save(buf, "PNG", optimize=True)
         data_uri = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
         images[bid] = img
         filters.append({
