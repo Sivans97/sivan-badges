@@ -1,0 +1,327 @@
+name: "Hey淘宝闪购（Egern版）"
+description: "由 Hey-sayiwanna 的 Surge 模块 TaobaoFlashPure v29（2026-12-17，支持淘宝闪购/饿了么 12.11.68）转换：去开屏/弹窗、精简首页搜索订单我的页，淘宝闪购频道同样生效。脚本经兼容层运行时抓取上游最新脚本，自动跟随上游脚本更新；规则部分为 v29 快照。去广告设置：淘宝闪购「我的→更多功能/全部功能→去广告设置」。导入后清淘宝闪购缓存或重装，底栏中间若是「AI点外卖」需开着模块卸载重装一次变回爆红包。"
+author: "Hey-sayiwanna（原模块）/ S'cat（Egern 转换）"
+homepage: "https://github.com/Hey-sayiwanna/Surge-Modules"
+icon: "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png"
+
+rules:
+  - and:
+      match:
+        - domain_suffix: {match: "ele.me"}
+        - protocol: {match: quic}
+      policy: REJECT
+  - and:
+      match:
+        - domain_suffix: {match: "elemecdn.com"}
+        - protocol: {match: quic}
+      policy: REJECT
+  - and:
+      match:
+        - domain_suffix: {match: "taobao.com"}
+        - protocol: {match: quic}
+      policy: REJECT
+  - and:
+      match:
+        - domain_suffix: {match: "alicdn.com"}
+        - protocol: {match: quic}
+      policy: REJECT
+  - and:
+      match:
+        - domain_suffix: {match: "aliyuncs.com"}
+        - protocol: {match: quic}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "waimai-guide.ele.me"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "mtop.ele.me"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "shopping.ele.me"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "alsc-buy2.ele.me"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "trade.ele.me"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "rsc-api.ele.me"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "alsc-config.ele.me"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "guide-acs.m.taobao.com"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "acs.m.taobao.com"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "trade-acs.m.taobao.com"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - and:
+      match:
+        - domain: {match: "openacs.m.taobao.com"}
+        - dest_port: {match: "443"}
+        - not:
+            match:
+              protocol: {match: https}
+      policy: REJECT
+  - domain:
+      match: "o2oad.elemecdn.com"
+      policy: REJECT
+  - domain:
+      match: "amdc.m.ele.me"
+      policy: REJECT
+  - domain:
+      match: "amdc.m.taobao.com"
+      policy: REJECT
+  - domain:
+      match: "amdc.alibabachengdun.com"
+      policy: REJECT
+  - domain:
+      match: "httpdns.alicdn.com"
+      policy: REJECT
+  - domain:
+      match: "ems.youku.com"
+      policy: REJECT
+  - domain:
+      match: "hudong.alicdn.com"
+      policy: REJECT
+  - domain:
+      match: "tunion-api.m.taobao.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "client-api.ele.me"
+      policy: REJECT
+  - domain_suffix:
+      match: "grand.ele.me"
+      policy: REJECT
+  - domain_suffix:
+      match: "mobile-pubt.ele.me"
+      policy: REJECT
+  - domain_suffix:
+      match: "newton-api.ele.me"
+      policy: REJECT
+  - domain_suffix:
+      match: "ut.ele.me"
+      policy: REJECT
+  - domain:
+      match: "wgo.mmstat.com"
+      policy: REJECT
+  - domain:
+      match: "log.mmstat.com"
+      policy: REJECT
+  - domain:
+      match: "loggw-ex.alipay.com"
+      policy: REJECT
+  - domain:
+      match: "adashx.m.taobao.com"
+      policy: REJECT
+  - domain:
+      match: "h-adashx.ut.taobao.com"
+      policy: REJECT
+  - domain:
+      match: "adashbc.ut.taobao.com"
+      policy: REJECT
+  - domain:
+      match: "adashxgc.ut.taobao.com"
+      policy: REJECT
+  - domain:
+      match: "m-adash.m.taobao.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "ele.me"
+      policy: DIRECT
+  - domain_suffix:
+      match: "elemecdn.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "taobao.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "alicdn.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "aliyuncs.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "aliapp.org"
+      policy: DIRECT
+  - domain_suffix:
+      match: "alibabachengdun.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "alipay.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "alipayobjects.com"
+      policy: DIRECT
+
+header_rewrites:
+  - delete:
+      match: "^https?:\\/\\/alsc-config\\.ele\\.me\\/api\\/config\\/app\\/route"
+      name: "if-none-match"
+      type: request
+  - delete:
+      match: "^https?:\\/\\/ele-jarvis\\.oss-cn-shanghai\\.aliyuncs\\.com\\/jarvis-config\\/client\\/eleme\\/expired-exp-config\\.json"
+      name: "if-none-match"
+      type: request
+  - delete:
+      match: "^https?:\\/\\/ele-jarvis\\.oss-cn-shanghai\\.aliyuncs\\.com\\/jarvis-config\\/client\\/eleme\\/expired-exp-config\\.json"
+      name: "if-modified-since"
+      type: request
+
+url_rewrites:
+  - match: "^https?:\\/\\/elemecdn\\.com\\/.+\\/sitemap"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/fuss10\\.elemecdn\\.com\\/.+\\/w\\/(?:640|750|1080|1125|1170|1179|1206|1290)\\/h\\/\\d{3,4}"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/(?:nr-op|cube)\\.elemecdn\\.com\\/[\\w\\/-]+\\.(?:jpeg|jpg|png)\\?x-oss-process=image\\/resize,m_fill,w_(?:1\\d{3}|6\\d{2}|750),h_(?:1[2-9]\\d{2}|2\\d{3}|8\\d{2})(?:\\/|\\/format,webp\\/|$)"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/cube\\.elemecdn\\.com\\/\\w\\/\\w{2}\\/\\w+mp4\\.mp4\\?"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/fuss10\\.elemecdn\\.com\\/.+?\\.mp4(?:\\?|$)"
+    location: "http://reject-img/"
+
+map_locals:
+  - match: "^https?:\\/\\/poplayer\\.template\\.alibaba\\.com\\/.+\\.json(?:\\?|$)"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{}"
+  - match: "^https?:\\/\\/(?:[\\w-]+\\.)?app-monitor\\.ele\\.me\\/"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{}"
+  - match: "^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\.alsc\\.eleme\\.bootup\\.screen\\.data\\.get\\/"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{\"data\":{\"code\":0,\"data\":{\"fields\":{\"cacheStrategy\":1,\"items\":[],\"ext\":{},\"content\":{\"compareThresholdValue\":0}},\"items\":[]},\"message\":\"SUCCESS\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}"
+  - match: "^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\.alsc\\.eleme\\.trigger\\.respond(?:\\.v\\d+)?\\/"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{\"data\":{\"code\":\"500\",\"errorName\":\"TRIGGER_DECISION_EMPTY\",\"isSuccess\":false,\"msg\":\"触点供给决策空\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}"
+  - match: "^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\.alsc\\.eleme\\.trigger\\.opportunity\\.query\\/"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{\"data\":{\"code\":\"200\",\"data\":{\"events\":{},\"features\":[],\"opportunities\":[]},\"errorName\":\"SUCCESS\",\"isSuccess\":true,\"msg\":\"请求成功\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}"
+  - match: "^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\.alsc\\.card\\.carddatarecallfacade\\/.+?%22bizSource%22%3A%22app_popup%22"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{\"data\":{\"data\":{},\"resulFlag\":true,\"resultMsg\":\"SUCCESS\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}"
+  - match: "^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\.alsc\\.eleme\\.(?:secondfloor|cart\\.feeds)\\/"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{\"data\":{\"data\":{},\"structure\":{\"root\":[]}},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}"
+  - match: "^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\.alsc\\.eleme\\.bottomtab\\/"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{\"data\":{\"fields\":{},\"userTracks\":{}},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}"
+  - match: "^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\.(?:o2o\\.ad(?:\\.(?:exposure|click)\\.get)?|life\\.ad\\.click\\.get|alsc\\.kbtcdp\\.ele\\.(?:feedback|batchfeedback)|alsc\\.notify\\.marketbanneruserfeedback|alsc\\.playgame\\.widget\\.token\\.query|alsc\\.eleme\\.miniapp\\.popup|eleme\\.bulletin|taobao\\.upp\\.service\\.gateway)\\/"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{\"data\":{},\"ret\":[\"SUCCESS::调用成功\"]}"
+  - match: "^https?:\\/\\/(?:acs|guide-acs)\\.m\\.taobao\\.com\\/gw\\/mtop\\.(?:o2o\\.ad\\.gateway\\.get|alibaba\\.advertisementservice\\.getadv|etao\\.noah\\.query\\/.*tao_splash|fliggy\\.crm\\.screen\\.(?:allresource|predict)|alimama\\.etao\\.config\\.query\\/.+?etao_advertise|film\\.mtopadvertiseapi\\.queryadvertise|taobao\\.wireless\\.home\\.splash)"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: "{\"data\":{},\"ret\":[\"SUCCESS::调用成功\"]}"
+
+scriptings:
+  - http_request:
+      name: "淘宝闪购去广告-设置页"
+      match: "^https?:\\\\/\\\\/shopping\\\\.ele\\\\.me\\\\/tbpure\\\\/"
+      script_url: "https://raw.githubusercontent.com/Sivans97/sivan-badges/main/taobao-flash/TaobaoFlashPure-egern.js"
+      update_interval: 86400
+      max_size: 65536
+      timeout: 15
+      body_required: true
+  - http_response:
+      name: "淘宝闪购去广告-核心"
+      match: "^https?:\\/\\/(?:alsc-config\\.ele\\.me\\/api\\/config\\/app\\/route|ele-jarvis\\.oss-cn-shanghai\\.aliyuncs\\.com\\/jarvis-config\\/client\\/eleme\\/expired-exp-config\\.json|(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\.(?:alsc\\.(?:eleme\\.miniapp\\.(?:collection\\.)?homepagev\\d+(?:\\.static|\\.meishi)?|eleme\\.order\\.detail\\.(?:build|adjust|secondpage\\.adjust|tb\\.window)|personal\\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\\.kingkong\\.querykingkongs|waimai\\.(?:victoria|jarvis)\\.abtest\\.app\\.query|upp\\.tbet\\.send|notify\\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\\.pizzaservice\\.getresourcesdata|ele\\.rights\\.(?:page|component)\\.recall|relationrecommend\\.elemetinyapprecommend\\.recommend|ele\\.waimai\\.channel\\.pagequery))(?:\\/|\\?|$)"
+      script_url: "https://raw.githubusercontent.com/Sivans97/sivan-badges/main/taobao-flash/TaobaoFlashPure-egern.js"
+      update_interval: 86400
+      max_size: 2097152
+      timeout: 15
+      body_required: true
+
+mitm:
+  hostnames:
+    includes:
+      - "waimai-guide.ele.me"
+      - "mtop.ele.me"
+      - "shopping.ele.me"
+      - "alsc-buy2.ele.me"
+      - "trade.ele.me"
+      - "rsc-api.ele.me"
+      - "alsc-config.ele.me"
+      - "ele-jarvis.oss-cn-shanghai.aliyuncs.com"
+      - "cube.elemecdn.com"
+      - "fuss10.elemecdn.com"
+      - "nr-op.elemecdn.com"
+      - "elemecdn.com"
+      - "acs.m.taobao.com"
+      - "guide-acs.m.taobao.com"
+      - "poplayer.template.alibaba.com"
+      - "app-monitor.ele.me"
+      - "*.app-monitor.ele.me"
